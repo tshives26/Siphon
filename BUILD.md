@@ -463,7 +463,7 @@ Write progress to the database at most once a second per file, and always on a s
 - [x] Install Git, Node.js LTS, pnpm
 - [x] Install Rust with rustup (MSVC toolchain)
 - [x] Install Microsoft C++ Build Tools with "Desktop development with C++"
-- [ ] Create the GitHub repository (public) and clone it
+- [x] Create the GitHub repository (public) and clone it
 - [x] Add this file as `BUILD.md`, plus `LICENSE` (MIT) and a short `README.md`
 
 ### Phase 1: Empty app that opens
@@ -473,7 +473,7 @@ Write progress to the database at most once a second per file, and always on a s
 - [x] Set the app name, identifier and version
 - [x] Add `app-icon.png` (square, 1024) and generate the icon set
 - [x] Make the window frameless, with minimum size 900 by 600
-- [ ] First commit and push
+- [x] First commit and push
 
 ### Phase 2: The look, with fake data
 
