@@ -1,0 +1,20 @@
+:root, [data-theme="dark"] {
+  --bg:#08090a; --card:#101213; --card2:#171a1b;
+  --line:rgba(255,255,255,.06); --line2:rgba(255,255,255,.13);
+  --tx:#f4f5f2; --mu:#a3a8a4; --dim:#7b817d;
+  --tick:rgba(255,255,255,.11);
+  --lime:#c8f931; --limetx:#c8f931; --glow:rgba(200,249,49,.22);
+  --lift:0 1px 0 rgba(255,255,255,.05) inset,0 12px 32px rgba(0,0,0,.4);
+  --veil:rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+[data-theme="light"] {
+  --bg:#eceee9; --card:#ffffff; --card2:#f5f6f2;
+  --line:rgba(0,0,0,.07); --line2:rgba(0,0,0,.15);
+  --tx:#101211; --mu:#555b57; --dim:#696f6b;
+  --tick:rgba(0,0,0,.11);
+  --lime:#9fd100; --limetx:#456400; --glow:rgba(159,209,0,.28);
+  --lift:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.07);
+  --veil:rgba(30,32,28,.35);
+  color-scheme:light;
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siphon: download every file from a list of links</title>
+<meta name="description" content="Siphon is a free desktop app for Windows and Mac that downloads every file from a list of links and converts EPUB books for Kobo.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#08090a; --card:#101213; --line:rgba(255,255,255,.13); --tx:#f4f5f2; --mu:#a3a8a4; --lime:#c8f931; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#eceee9; --card:#ffffff; --line:rgba(0,0,0,.15); --tx:#101211; --mu:#555b57; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--tx);
+         font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.5; }
+  main { width:min(560px, 100% - 40px); text-align:center; padding:56px 0; }
+  img { width:128px; height:128px; }
+  h1 { font-size:44px; letter-spacing:-0.04em; margin:18px 0 6px; }
+  p { color:var(--mu); margin:0 auto 14px; font-size:17px; text-wrap:balance; }
+  .get { display:inline-block; margin:18px 0 12px; padding:15px 30px; border-radius:14px; background:#c8f931; color:#121800;
+         font-weight:650; font-size:18px; text-decoration:none; box-shadow:0 0 32px rgba(200,249,49,.25); }
+  .get:hover { background:#d3fb52; }
+  a { color:var(--tx); }
+  a:focus-visible { outline:2px solid var(--tx); outline-offset:3px; border-radius:6px; }
+  small { display:block; color:var(--mu); font-size:14px; }
+  .note { margin-top:30px; padding:16px 20px; border:1px solid var(--line); border-radius:16px; background:var(--card);
+          font-size:14.5px; color:var(--mu); text-align:left; }
+  .note b { color:var(--tx); }
+  footer { margin-top:28px; font-size:14px; color:var(--mu); }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1>Siphon</h1>
+  <p>Paste a list of links and Siphon downloads every file. EPUB books are converted for Kobo on the way.</p>
+  <a class="get" id="main" href="#">Download Siphon</a>
+  <small id="other"></small>
+  <div class="note" id="winnote" hidden>
+    <b>First run on Windows.</b> Siphon is not signed yet, so Windows shows a "Windows protected your PC" screen once.
+    Choose <b>More info</b>, then <b>Run anyway</b>.
+  </div>
+  <footer>Free and open source (MIT). Siphon collects nothing. <a id="repo" href="#">Source on GitHub</a></footer>
+</main>
+<script>
+  const REPO = 'tshives26/Siphon';
+  const releases = `https://github.com/${REPO}/releases/latest`;
+  const ua = navigator.userAgent;
+  const isMac = /Mac|iPhone|iPad/i.test(ua);
+  const isWin = /Windows/i.test(ua);
+  const main = document.getElementById('main');
+  const other = document.getElementById('other');
+  const links = { win: releases, mac: releases };
+
+  function draw() {
+    const first = isMac ? 'mac' : 'win';
+    const second = isMac ? 'win' : 'mac';
+    const label = { win: 'Windows', mac: 'Mac' };
+    main.textContent = isMac || isWin ? `Download for ${label[first]}` : 'Download Siphon';
+    main.href = links[first];
+    other.innerHTML = `Also available for <a href="${links[second]}">${label[second]}</a>`;
+    document.getElementById('winnote').hidden = isMac;
+    document.getElementById('repo').href = `https://github.com/${REPO}`;
+  }
+  draw();
+
+  // Point the buttons straight at the installer files of the newest release.
+  fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((rel) => {
+      if (!rel || !Array.isArray(rel.assets)) return;
+      const find = (re) => rel.assets.find((a) => re.test(a.name))?.browser_download_url;
+      links.win = find(/-setup\.exe$/i) || links.win;
+      links.mac = find(/\.dmg$/i) || links.mac;
+      draw();
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
