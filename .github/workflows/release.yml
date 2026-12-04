@@ -61,7 +61,16 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: Siphon v__VERSION__
-          releaseBody: See the assets below to download and install this version.
+          releaseBody: |
+            Siphon downloads every file from a list of links and converts EPUB books to KEPUB for Kobo.
+
+            **Which file do I need?**
+            - Windows: the file ending in `-setup.exe`
+            - Mac: the file ending in `.dmg`
+
+            The other files are used by Siphon's automatic updates and can be ignored.
+
+            On Windows the installer is not signed yet, so a "Windows protected your PC" screen appears once. Choose **More info**, then **Run anyway**.
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}

@@ -19,7 +19,7 @@ Version 1 handles direct file links only. Links to web pages (video sites, file 
 
 ## Installing
 
-Download the latest version from the [Releases page](https://github.com/tshives26/Siphon/releases/latest).
+Get it from the [download page](https://tshives26.github.io/Siphon/), which offers the right file for your computer. Every version is also on the [Releases page](https://github.com/tshives26/Siphon/releases/latest): Windows needs the file ending in `-setup.exe`, Mac the one ending in `.dmg`.
 
 **Windows:** the installer is not signed yet, so Windows shows a "Windows protected your PC" screen the first time. Choose **More info**, then **Run anyway**.
 

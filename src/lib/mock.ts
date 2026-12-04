@@ -163,7 +163,7 @@ function pickFile(): Promise<File | null> {
 
 export const mockBackend: Backend = {
   async info() {
-    return { version: '0.1.0', mac: new URLSearchParams(location.search).has('mac'), tauri: false };
+    return { version: '1.0.0', mac: new URLSearchParams(location.search).has('mac'), tauri: false };
   },
   async getQueue() {
     return items.map((i) => ({ ...i }));

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Siphon",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "identifier": "app.siphon.desktop",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -30,7 +30,11 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis", "dmg", "app"],
+    "targets": [
+      "nsis",
+      "dmg",
+      "app"
+    ],
     "category": "Utility",
     "shortDescription": "Download every file from a list of links",
     "copyright": "MIT licence",
@@ -41,15 +45,30 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "externalBin": ["binaries/kepubify"],
+    "externalBin": [
+      "binaries/kepubify"
+    ],
     "createUpdaterArtifacts": true,
-    "macOS": { "minimumSystemVersion": "10.15" }
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    },
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "sidebarImage": "icons/installer-sidebar.bmp",
+        "headerImage": "icons/installer-header.bmp"
+      }
+    }
   },
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlFMkE2NThEMUFGRjI3RjIKUldUeUovOGFqV1VxbnNhYWdnQ1RKRVpKRkpKYmc1ZThGbXV5Qm05OGtxVHpZbnBESUpDSGwvQjkK",
-      "endpoints": ["https://github.com/tshives26/Siphon/releases/latest/download/latest.json"],
-      "windows": { "installMode": "passive" }
+      "endpoints": [
+        "https://github.com/tshives26/Siphon/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
     }
   }
 }
